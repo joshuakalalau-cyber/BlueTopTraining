@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Top Training</title>
-<!-- build v45 -->
+<!-- build v46 -->
 <style>
 /* v31: Kaipa Polo retheme -- palette pulled from Josh's reference shirt photo
    (black polo, cyan/turquoise line-art leaf print). Base moves from navy to
@@ -219,8 +219,9 @@ input,select{font-family:inherit;}
 .metric-card .mlabel{font-size:11.5px;color:var(--text-dim);margin-top:2px;}
 .metric-card .mtrend{font-size:11px;margin-top:8px;}
 .chart-wrap{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;}
-.bars{display:flex;align-items:flex-end;gap:18px;height:140px;margin-top:14px;}
+.bars{display:flex;align-items:flex-end;gap:18px;margin-top:14px;}
 .bar-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;}
+.bar-col .bar-track{height:100px;width:100%;display:flex;align-items:flex-end;justify-content:center;}
 .bar-col .bar{width:100%;max-width:38px;background:var(--accent-fill);border-radius:0;}
 .bar-col .blabel{font-size:10.5px;color:var(--text-dim);}
 .bar-col .bval{font-size:11px;font-weight:700;}
@@ -512,7 +513,7 @@ const ICONS = {
   chevrondown:'<polyline points="6 9 12 15 18 9"/>',
   bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
 };
-const APP_VERSION = "v45";
+const APP_VERSION = "v46";
 function icon(name){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>'; }
 
 /* ---------------------- Sample content (6 categories) ------------------ */
@@ -1525,6 +1526,11 @@ function startOverScTrack(track){
 
 // Parse a display string like "4x5", "3x8/side", "6 reps", "15 min" into a
 // set count + a per-set target label, so each set gets its own RP-style row.
+// v46: human-readable prescription, e.g. "3x5/5/3" -> "3 sets · 5 / 5 / 3 reps"
+function formatSets(str){
+  const ps = parseSets(str);
+  return ps.labels ? `${ps.count} sets · ${ps.labels.join(" / ")} reps` : str;
+}
 function parseSets(str){
   // v45: per-set rep schemes, e.g. "3x5/5/3" -> 3 sets with targets 5, 5, 3.
   let m = /^(\d+)\s*x\s*(\d+(?:\s*\/\s*\d+)+)$/i.exec(str);
@@ -2294,7 +2300,7 @@ function signOut(){
 function enterApp(){
   document.getElementById("login-screen").style.display = "none";
   document.getElementById("app-shell").classList.add("active");
-  document.getElementById("profile-nav-label").textContent = session.name.split(" ")[0];
+  document.getElementById("profile-nav-label").textContent = "Profile"; // v46: was first word of name -> "Beta" for testers
   renderNav();
   go(location.hash.replace("#","") || "daily-plan");
   checkDisclaimer();
@@ -2899,7 +2905,7 @@ function renderDailyPlan(){
       html += `<div style="padding:10px 18px 4px;">
         ${exTagPill(batExerciseTag(it.name))}
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <div style="flex:1;font-size:13.5px;font-weight:600;color:var(--text);">${it.name} — ${it.sets}</div>
+          <div style="flex:1;font-size:13.5px;font-weight:600;color:var(--text);">${it.name} — ${formatSets(it.sets)}</div>
           <div class="ex-icons">
             <button class="ex-icon-btn ${videoOpen?'open':''}" aria-label="Watch video" onclick="toggleExVideo('${exKey}','daily-plan')">${icon('monitor')}</button>
             <button class="ex-icon-btn ${historyOpen?'open':''}" aria-label="View history" onclick="toggleExHistory('${exKey}','daily-plan')">${icon('history')}</button>
@@ -3004,7 +3010,7 @@ function renderCategory(id){
   } else if(id === "bat"){
     body = `<div class="card"><div class="phil-text">${WEIGHTED_BAT.overview}</div></div>`;
     body += WEIGHTED_BAT.weeks.map(w => `<div class="card"><div class="card-head"><div class="card-title">Week ${w.wk} — ${w.focus}</div></div>` +
-      w.days.map(d => `<div class="phil-text" style="font-size:13px;margin-top:6px;"><b>${d.day}:</b> ` + d.items.map(i => i.name+" ("+i.sets+")").join(", ") + `</div>`).join("") +
+      w.days.map(d => `<div class="phil-text" style="font-size:13px;margin-top:6px;"><b>${d.day}:</b> ` + d.items.map(i => i.name+" ("+formatSets(i.sets)+")").join(", ") + `</div>`).join("") +
       `</div>`).join("");
   }
   return `<div class="page-head"><div class="crumbs"><a href="#" onclick="go('library');return false;" style="color:var(--text-mute);">Training Library</a> / ${cat.name}</div><h1>${cat.name}</h1><div class="sub">${cat.desc}</div></div>${body}`;
@@ -3033,11 +3039,12 @@ function renderDashboard(){
   Object.keys(METRIC_BENCHMARKS).forEach(key => {
     const b = METRIC_BENCHMARKS[key];
     const hist = METRIC_HISTORY[key];
-    const max = Math.max(...hist.map(h=>h.v)) * 1.15;
+    // v46: scale from just under the lowest value so start->end change is visible
+    const maxV = Math.max(...hist.map(h=>h.v)), base = Math.min(...hist.map(h=>h.v)) * 0.9;
     html += `<div class="chart-wrap"><div class="card-head"><div class="card-title">${b.label} trend</div><div class="card-tag">Benchmark: ${b.low}-${b.high} ${b.unit}</div></div>
       <div class="bars">` + hist.map(h => {
-        const pct = Math.max(6, (h.v/max)*100);
-        return `<div class="bar-col"><div class="bval">${h.v}</div><div class="bar" style="height:${pct}%;"></div><div class="blabel">${h.t}</div></div>`;
+        const pct = 15 + 85 * (h.v - base) / Math.max(1, maxV - base);
+        return `<div class="bar-col"><div class="bval">${h.v}</div><div class="bar-track"><div class="bar" style="height:${Math.round(pct)}px;"></div></div><div class="blabel">${h.t}</div></div>`;
       }).join("") + `</div></div>`;
   });
   html += `<div class="hint">Sample data shown for demo purposes. Live entry connects to the Hitter Metrics Tracker in v2.</div>`;
@@ -3064,7 +3071,7 @@ function renderDashboard(){
   const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   html += `<div class="section-label">Weekly Metrics Completion</div><div class="card">
     <div class="card-tag" style="margin-bottom:10px;">Testing day</div>
-    <div class="week-tabs" style="margin-bottom:16px;">` + DOW.map(d => `<div class="week-tab ${testDay===d?'active':''}" onclick="setTestDay('${d}')">${d}</div>`).join("") + `</div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px;">` + DOW.map(d => `<div class="week-tab ${testDay===d?'active':''}" style="padding:8px 0;text-align:center;" onclick="setTestDay('${d}')">${d}</div>`).join("") + `</div>
     <div class="card-tag" style="margin-bottom:8px;">This block's weeks</div>` +
     [1,2,3,4,5,6].map(w => `<div class="simple-check-row"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;"><input type="checkbox" ${weekly[w]?'checked':''} onchange="toggleWeekly(${w})" style="width:17px;height:17px;"><span class="label">Week ${w}${testDay ? ' — '+testDay : ''}</span></label>${weekly[w] ? '<span class="pill pill-green">Recorded</span>' : '<span class="pill pill-neutral">Pending</span>'}</div>`).join("") +
     `</div>`;
