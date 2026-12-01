@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Top Training</title>
-<!-- build v47 -->
+<!-- build v48 -->
 <meta name="theme-color" content="#1F5AA6">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20role%3D%22img%22%20aria-label%3D%22Blue%20Top%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314181D%22/%3E%3Crect%20x%3D%225%22%20y%3D%2221%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23C4844A%22/%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23E7E2D6%22/%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%231F5AA6%22/%3E%3Crect%20x%3D%2221.25%22%20y%3D%224.5%22%20width%3D%221.5%22%20height%3D%2212%22%20fill%3D%22%23F6F3EC%22/%3E%3Crect%20x%3D%2220.6%22%20y%3D%224.5%22%20width%3D%222.8%22%20height%3D%222.4%22%20fill%3D%22%231F5AA6%22/%3E%3Cpath%20d%3D%22M5.5%206.2%20H21.9%22%20fill%3D%22none%22%20stroke%3D%22%23F6F3EC%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22square%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -294,6 +294,121 @@ input[type=checkbox]{accent-color:var(--stake);}
 .lib-item .t,.video-info .t{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px;}
 @media (max-width:860px){.cat-grid,.metric-grid,.lib-grid{grid-template-columns:1fr;}}
 
+
+/* ---------- v48 Clubhouse layout ---------- */
+.eyebrow{font-family:var(--font-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.text-link{display:inline-flex;align-items:center;min-height:var(--tap);font-size:14px;font-weight:500;}
+.text-btn{min-height:var(--tap);padding:0 4px;border:none;background:none;color:var(--text-dim);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:2px;}
+.text-btn:hover{color:var(--text);}
+.me-btn{width:var(--tap);height:var(--tap);border-radius:50%;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:0.04em;padding:0;}
+.me-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* Today */
+.today-hero{margin:-28px -36px 0;padding:28px 36px 52px;background:var(--bg);color:var(--text);}
+.today-hero h1{font-family:var(--font-display);font-weight:800;font-size:52px;line-height:1;text-transform:uppercase;letter-spacing:0.01em;margin:8px 0 6px;}
+.today-hero .eyebrow{color:var(--galvanized);}
+.today-hero .hero-meta{font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--galvanized);}
+.today-progress{display:flex;align-items:center;gap:12px;margin-top:18px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--chalk);white-space:nowrap;}
+.today-track{flex:1;height:6px;background:var(--dugout-line);}
+.today-fill{height:6px;background:var(--clay);transition:width var(--motion);}
+.block-list{list-style:none;margin:-32px 0 0;padding:0;background:var(--panel);border-radius:var(--radius);box-shadow:var(--card-shadow);position:relative;max-width:720px;}
+.block{border-top:1px solid var(--border);}
+.block:first-child{border-top:none;}
+.block-row{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border:none;background:transparent;color:var(--text);text-align:left;transition:background-color var(--motion);}
+.block-row:hover{background:var(--panel2);}
+.block.next > .block-row{background:var(--panel2);}
+.block-marker{width:32px;height:32px;flex-shrink:0;border-radius:50%;border:2px solid var(--stringline);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--text-dim);}
+.block.next .block-marker{border-color:var(--accent);color:var(--accent);}
+.block.done .block-marker{background:var(--confirm);border-color:var(--confirm);color:var(--on-confirm);}
+.block-marker svg{width:16px;height:16px;}
+.block-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;}
+.block-name{font-size:16px;font-weight:600;}
+.block.done .block-name{color:var(--text-dim);}
+.block-meta{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);}
+.block.next .block-meta{color:var(--accent);}
+.block-chev{color:var(--text-dim);display:flex;transition:transform var(--motion);}
+.block-chev svg{width:18px;height:18px;}
+.block.open .block-chev{transform:rotate(180deg);}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px 62px;margin-top:-4px;}
+.chip{font-size:13px;padding:3px 8px;border-radius:var(--radius-ctl);border:1px solid var(--border);color:var(--text);}
+.block-body{padding:0 0 14px;border-top:1px solid var(--border);}
+.body-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);}
+.body-row:last-child{border-bottom:none;}
+.body-row-text{flex:1;min-width:0;}
+.body-row-text .ex-tag{margin-bottom:4px;}
+.body-row-name{font-size:15px;font-weight:500;}
+.body-row-meta{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);}
+.block-actions{padding:12px 16px 0;}
+.block-actions .btn{width:100%;margin:0;}
+.link-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:8px 0 0;max-width:720px;}
+.link-row .text-btn{margin-left:auto;}
+.cta-dock{position:sticky;bottom:16px;z-index:20;margin:16px 0 8px;max-width:720px;}
+.cta{width:100%;min-height:52px;margin:0;font-family:var(--font-display);font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;}
+.cta svg{width:18px;height:18px;}
+.btn:disabled{cursor:default;opacity:1;color:var(--text-dim);}
+.btn:disabled svg{color:var(--clay-ink);}
+
+/* Train */
+.train-wrap{max-width:720px;}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--border);border-radius:var(--radius-ctl);background:var(--panel);overflow:hidden;}
+.seg-btn{min-height:var(--tap);border:none;border-left:1px solid var(--border);background:transparent;color:var(--text-dim);font-size:14px;font-weight:600;transition:background-color var(--motion),color var(--motion);}
+.seg-btn:first-child{border-left:none;}
+.seg-btn:hover{color:var(--text);}
+.seg-btn.active{background:var(--accent);color:var(--on-accent);}
+.start-title{font-family:var(--font-display);font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;margin:6px 0 10px;}
+.wk-head{display:flex;align-items:flex-start;gap:8px;margin:20px 0 12px;padding-bottom:12px;border-bottom:2px solid var(--rule);}
+.wk-head-text{flex:1;min-width:0;}
+.wk-title{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0;border:none;background:none;color:var(--text);font-family:var(--font-display);font-weight:800;font-size:36px;line-height:1;text-transform:uppercase;text-align:left;}
+.wk-title svg{width:20px;height:20px;color:var(--text-dim);flex-shrink:0;}
+.wk-sub{font-size:15px;color:var(--text-dim);}
+.seg-progress-wrap{margin-bottom:14px;}
+.seg-progress{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;}
+.seg-progress span{height:6px;background:var(--stringline);}
+.seg-progress span.now{background:var(--accent);}
+.seg-progress span.done{background:var(--confirm);}
+.seg-progress-label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);margin-top:6px;}
+.info-card .eyebrow{margin-bottom:6px;}
+.ex-stack{display:flex;flex-direction:column;gap:8px;}
+.ex-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:none;border-radius:var(--radius);background:var(--panel);box-shadow:var(--card-shadow);color:var(--text);text-align:left;transition:box-shadow var(--motion);}
+.ex-row:hover{box-shadow:0 0 0 1px var(--accent);}
+.ex-row-mark{width:26px;height:26px;flex-shrink:0;border-radius:50%;border:2px solid var(--stringline);display:flex;align-items:center;justify-content:center;}
+.ex-row.done .ex-row-mark{background:var(--confirm);border-color:var(--confirm);color:var(--on-confirm);}
+.ex-row-mark svg{width:13px;height:13px;}
+.ex-row-name{flex:1;min-width:0;font-size:15px;font-weight:600;}
+.ex-row.done .ex-row-name{color:var(--text-dim);}
+.ex-row-meta{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.up-next{margin:10px 0 0;}
+.ex-card{background:var(--panel);border-radius:var(--radius);box-shadow:0 0 0 2px var(--accent);padding:16px;}
+.ex-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px;}
+.ex-card-id{flex:1;min-width:0;}
+.ex-name{font-family:var(--font-display);font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;margin:2px 0 4px;}
+.ex-sub{font-size:14px;color:var(--text-dim);}
+.ex-card .ex-panel{margin:8px 0;}
+.ex-card .ex-icons{flex-wrap:wrap;justify-content:flex-end;max-width:150px;}
+.notes-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--tap);margin:8px 0 0;padding:0 12px;border:none;border-radius:var(--radius-ctl);background:var(--panel2);color:var(--text);font-size:14px;font-weight:500;}
+.notes-toggle svg{width:16px;height:16px;color:var(--text-dim);transition:transform var(--motion);}
+.notes-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
+.notes-body{font-size:14px;line-height:1.55;color:var(--text);padding:10px 12px;border-bottom:1px solid var(--border);}
+.set-list{margin-top:10px;}
+.set-line{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) var(--tap);gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--border);}
+.set-line.head{border-top:none;padding:0 0 4px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);}
+.set-line.head span:last-child{text-align:center;}
+.set-line.bat{grid-template-columns:56px minmax(0,1fr) var(--tap);}
+.set-line.bat:first-child{border-top:none;}
+.set-label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);}
+.set-target{font-size:16px;font-weight:600;}
+.set-line.logged .set-target{color:var(--text-dim);}
+.set-line input{width:100%;min-height:var(--tap);background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-ctl);padding:8px;color:var(--text);font-family:var(--font-mono);font-size:15px;text-align:center;font-variant-numeric:tabular-nums;}
+.set-line input:focus{border-color:var(--stake);}
+.set-check{width:var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--stringline);background:transparent;color:var(--on-confirm);display:flex;align-items:center;justify-content:center;padding:0;transition:background-color var(--motion),border-color var(--motion);}
+.set-check:hover{border-color:var(--accent);}
+.set-check.done{background:var(--confirm);border-color:var(--confirm);}
+.set-check svg{width:18px;height:18px;}
+.finish-row{margin:16px 0 8px;}
+.sheet-weeks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.sheet-weeks .week-tab{padding:8px 10px;}
+.swap-option > span{flex:1;}
+
 /* ---------- Phone layout: bottom tab bar + brand header ---------- */
 @media (max-width:640px){
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30;}
@@ -307,9 +422,8 @@ input[type=checkbox]{accent-color:var(--stake);}
   }
   .sidebar .brand{display:none;}
   .nav-spacer{display:none;}
-  .sidebar-foot{border-top:none;padding-top:0;margin-top:0;display:flex;flex:1;}
-  .sidebar-foot [onclick="signOut()"]{display:none;}
-  #nav-items{display:flex;flex:5;}
+  .sidebar-foot{display:none;}            /* v48: profile lives on the initials button in the header */
+  #nav-items{display:flex;flex:1;}
   .sidebar .nav-item{
     flex:1;flex-direction:column;justify-content:center;gap:3px;
     padding:8px 2px 7px;margin-bottom:0;border-radius:0;text-align:center;border-top:2px solid transparent;
@@ -324,6 +438,13 @@ input[type=checkbox]{accent-color:var(--stake);}
   .main{padding:16px 16px calc(84px + env(safe-area-inset-bottom));max-width:100%;}
   .page-head{margin:-16px -16px 20px;padding:18px 16px 14px;}
   .page-head h1{font-size:34px;}
+  .today-hero{margin:-16px -16px 0;padding:22px 16px 48px;}
+  .today-hero h1{font-size:42px;}
+  .cta-dock{bottom:calc(68px + env(safe-area-inset-bottom));}
+  .cta{font-size:20px;}
+  .wk-title{font-size:30px;}
+  .ex-name{font-size:30px;}
+  .chip-row{padding-left:16px;}
   .section-label{font-size:26px;}
 
   .week-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
@@ -464,7 +585,7 @@ input[type=checkbox]{accent-color:var(--stake);}
   </div>
 </div>
 
-<div id="swap-sheet">
+<div id="swap-sheet" onclick="if(event.target===this)closeSwapSheet()">
   <div class="swap-sheet-card" id="swap-sheet-body"></div>
 </div>
 
@@ -485,7 +606,7 @@ input[type=checkbox]{accent-color:var(--stake);}
     </div>
   </div>
   <div class="main-col">
-    <header class="topbar"><div class="bt-brand" role="img" aria-label="Blue Top Training"><span class="bt-mark"><svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><rect x="8" y="6" width="4" height="60" fill="currentColor"/><rect x="8" y="6" width="4" height="16" fill="#1F5AA6"/><rect x="4" y="21" width="64" height="1.5" fill="currentColor" opacity="0.4"/><rect x="24" y="50" width="40" height="8" fill="currentColor" opacity="0.28"/><rect x="24" y="39" width="40" height="8" fill="currentColor" opacity="0.55"/><rect x="24" y="26" width="40" height="10" fill="#1F5AA6"/></svg></span><span class="bt-word"><span class="bt-name">BLUE TOP</span><span class="bt-sub">Training</span></span></div></header>
+    <header class="topbar"><div class="bt-brand" role="img" aria-label="Blue Top Training"><span class="bt-mark"><svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><rect x="8" y="6" width="4" height="60" fill="currentColor"/><rect x="8" y="6" width="4" height="16" fill="#1F5AA6"/><rect x="4" y="21" width="64" height="1.5" fill="currentColor" opacity="0.4"/><rect x="24" y="50" width="40" height="8" fill="currentColor" opacity="0.28"/><rect x="24" y="39" width="40" height="8" fill="currentColor" opacity="0.55"/><rect x="24" y="26" width="40" height="10" fill="#1F5AA6"/></svg></span><span class="bt-word"><span class="bt-name">BLUE TOP</span><span class="bt-sub">Training</span></span></div><button class="me-btn" id="me-btn" onclick="go('profile')" aria-label="Profile">ME</button></header>
     <div class="main" id="main"></div>
   </div>
 </div>
@@ -515,8 +636,12 @@ const ICONS = {
   eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   chevrondown:'<polyline points="6 9 12 15 18 9"/>',
   bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
+  chevronright:'<polyline points="9 6 15 12 9 18"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  train:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
 };
-const APP_VERSION = "v47";
+const APP_VERSION = "v48";
 function icon(name){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>'; }
 
 /* ---------------------- Sample content (6 categories) ------------------ */
@@ -1392,8 +1517,16 @@ function toggleBatSetLog(week, dayIdx, exIdx, setIdx){
   const key = batSetKey(week,dayIdx,exIdx,setIdx);
   const cur = p.sets[key] || { weight:"", reps:"", logged:false };
   cur.logged = !cur.logged;
+  // v48: bat sets log with one tap -- fill the prescribed reps so history shows them
+  const parsed = parseSets(batDaysForWeek(week)[dayIdx].items[exIdx].sets);
+  if(cur.logged && !cur.reps) cur.reps = parsed.labels ? parsed.labels[setIdx] : parsed.label;
   p.sets[key] = cur;
   saveBatProgram(p);
+  const ck = `bat-${week}-${dayIdx}`;
+  if(trainOpenEx[ck] === exIdx){
+    let all = true; for(let s2=0; s2<parsed.count; s2++) if(!getBatSetState(p, week, dayIdx, exIdx, s2).logged) all = false;
+    if(all) delete trainOpenEx[ck];
+  }
   maybeAutoCompleteBatDay(week, dayIdx);
   go("bat-program");
 }
@@ -1443,6 +1576,7 @@ function completeBatDay(week, dayIdx){
     }
   }
   saveBatProgram(p);
+  if(session) setTodayBlock("bat", true); // v48: checks the Weighted Bat block on Today
   if(advancedWeek) batViewWeek = null;
   else if(advancedDay) batViewDay[week] = p.currentDay;
   go("bat-program");
@@ -1572,6 +1706,14 @@ function toggleSetLog(track, week, dayIdx, exIdx, setIdx){
   cur.logged = !cur.logged;
   p[track].sets[key] = cur;
   saveScProgress(p);
+  // v48: once the exercise the athlete tapped open is fully logged, let the
+  // workout view move on to the next one instead of holding it open.
+  const ck = scCtxKey(track, week, dayIdx);
+  if(trainOpenEx[ck] === exIdx){
+    const n = parseSets(scDaysForWeek(track, week)[dayIdx].items[exIdx].sets).count;
+    let all = true; for(let s2=0; s2<n; s2++) if(!getSetState(p, track, week, dayIdx, exIdx, s2).logged) all = false;
+    if(all) delete trainOpenEx[ck];
+  }
   maybeAutoCompleteDay(track, week, dayIdx);
   go("strength-hub");
 }
@@ -2150,8 +2292,8 @@ function completeHittingSession(){
   });
   saveSessionLog(log);
   saveDailyPicks([]);
-  go("daily-plan");
-  setTimeout(() => showToast("Work's in. That's the job."), 10);
+  const t = loadToday(); t.logged = true; saveToday(t); // v48: Today shows "Work's in." until tomorrow
+  go("daily-plan"); // v48: Today's hero now says "Work's in." -- no duplicate toast
 }
 
 // Hitting Drills — watch modal (v3: video-library UX, no footage yet — see A14)
@@ -2302,6 +2444,7 @@ function enterApp(){
   document.getElementById("login-screen").style.display = "none";
   document.getElementById("app-shell").classList.add("active");
   document.getElementById("profile-nav-label").textContent = "Profile"; // v46: was first word of name -> "Beta" for testers
+  document.getElementById("me-btn").textContent = initialsOf(session.name); // v48
   renderNav();
   go(location.hash.replace("#","") || "daily-plan");
   checkDisclaimer();
@@ -2337,10 +2480,10 @@ function ackDisclaimer(){
 // alongside Today/Build/Drills/Dashboard, not buried under one of them.
 const NAV = [
   { id:"daily-plan", label:"Today", shortLabel:"Today", icon:"calendar" },
-  { id:"progress", label:"Build", shortLabel:"Build", icon:"wrench" },
+  { id:"progress", label:"Train", shortLabel:"Train", icon:"train" },
   { id:"drills-library", label:"Drills", shortLabel:"Drills", icon:"play" },
   { id:"games", label:"Games", shortLabel:"Games", icon:"eye" },
-  { id:"dashboard", label:"Dashboard", shortLabel:"Dashboard", icon:"chart" },
+  { id:"dashboard", label:"Progress", shortLabel:"Progress", icon:"chart" },
 ];
 
 // v24: "Progress" isn't its own route — it's a redirect to whichever of
@@ -2468,7 +2611,7 @@ function toggleLog(key, el){
 let scTab = "offseason";
 function setScTab(id){ scTab = id; go("strength-hub"); }
 
-function renderStrengthHub(){
+function renderStrengthHubV47(){ // parked v48, unreferenced
   const p = loadScProgress();
   const track = p[scTab];
   const tabLabel = SC_TABS.find(t=>t.id===scTab).label;
@@ -2690,7 +2833,7 @@ function renderDrillsLibrary(){
 
 /* ---------------------- View: Weighted Bat Program tab (v3) ---------------- */
 
-function renderBatProgram(){
+function renderBatProgramV47(){ // parked v48, unreferenced
   const p = loadBatProgram();
   const totalWeeks = WEIGHTED_BAT.weeks.length;
 
@@ -2784,7 +2927,7 @@ function renderBatProgram(){
 
 /* ---------------------- View: Daily Hitting Plan (v3, composer) ------------ */
 
-function renderDailyPlan(){
+function renderDailyPlanV47(){ // parked v48, unreferenced
   const picks = loadDailyPicks();
   const bat = loadBatProgram();
   const sessionLog = loadSessionLog();
@@ -3020,7 +3163,7 @@ function renderCategory(id){
 /* ---------------------- View: Metrics Dashboard ----------------------------- */
 
 function renderDashboard(){
-  let html = `<div class="page-head"><h1>Metrics Dashboard</h1><div class="sub">Start / mid / end block testing — Blast Motion + radar gun, benchmarked by level.</div></div>`;
+  let html = `<div class="page-head"><h1>Progress</h1><div class="sub">Start / mid / end block testing — Blast Motion + radar gun, benchmarked by level.</div></div>`;
   html += `<div class="metric-grid">`;
   Object.keys(METRIC_BENCHMARKS).forEach(key => {
     const b = METRIC_BENCHMARKS[key];
@@ -3866,6 +4009,487 @@ function giqAnswer(choice){
   saveGameIqProgress(gp);
   const explain = document.getElementById('giq-explain');
   if(explain) explain.innerHTML = `<div class="explain-box"><strong>${correct?'Correct.':'Not quite.'}</strong> ${q.why}</div><button class="btn btn-ghost" style="width:auto;padding:10px 20px;margin-top:12px;" onclick="giqNext()">Next situation →</button>`;
+}
+
+/* ===================== v48: Clubhouse layout =====================
+   Josh picked the "Clubhouse" concept from the redesign board, in the Set
+   the Grade brand. Today is a numbered checklist with one Continue action;
+   Lift and Bat are one-exercise-at-a-time workout screens with a single
+   Week · Day picker, and Reset lives in a menu. Every logging function and
+   every saved key underneath is the same as v47 -- only the views changed.
+   The v47 views are parked below as render*V47, unreferenced. */
+
+function initialsOf(name){
+  return (name || "").split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0].toUpperCase()).join("") || "ME";
+}
+
+/* ---------- shared bottom sheet (reuses #swap-sheet) ---------- */
+function openSheet(html){
+  document.getElementById("swap-sheet-body").innerHTML = html;
+  document.getElementById("swap-sheet").classList.add("active");
+}
+function sheetCancel(){ return `<button class="btn btn-ghost swap-sheet-close" onclick="closeSwapSheet()">Cancel</button>`; }
+
+/* ======================= TODAY ======================= */
+// Per-day block completion. Resets itself on a new calendar day.
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function todayStateKey(){ return "hp_today_" + session.username; }
+function loadToday(){
+  let t = null;
+  try{ t = JSON.parse(localStorage.getItem(todayStateKey()) || "null"); }catch(e){ t = null; }
+  if(!t || t.date !== todayISO()) t = { date: todayISO(), done:{}, logged:false };
+  if(!t.done) t.done = {};
+  return t;
+}
+function saveToday(t){ localStorage.setItem(todayStateKey(), JSON.stringify(t)); }
+function setTodayBlock(key, val){ const t = loadToday(); t.done[key] = val; saveToday(t); }
+
+function todayBlocks(){
+  const picks = loadDailyPicks();
+  const bat = loadBatProgram();
+  const t = loadToday();
+  const warmCount = WARMUP.categories.filter(c => !c.name.startsWith("Cool-Down")).reduce((n,c) => n + c.items.length, 0);
+  const coolCount = WARMUP.categories.filter(c => c.name.startsWith("Cool-Down")).reduce((n,c) => n + c.items.length, 0);
+  const blocks = [
+    { key:"warmup", name:"Warm-Up", meta: warmCount + " moves" },
+    { key:"tee", name:"Tee Progressions", meta: TEE.stations.length + " stations" },
+  ];
+  if(picks.length) blocks.push({ key:"drills", name:"Your Drills", meta: picks.length + " picked" });
+  const batActive = bat.started && bat.week <= WEIGHTED_BAT.weeks.length;
+  if(batActive || t.done.bat){
+    const meta = batActive ? `Week ${bat.week} · Day ${Math.min(bat.currentDay, 2) + 1} · ${BAT_LADDER.length} bats` : "Bat block complete";
+    blocks.push({ key:"bat", name:"Weighted Bat", meta, link:true });
+  }
+  blocks.push({ key:"cooldown", name:"Cool-Down", meta: coolCount + " moves" });
+  blocks.forEach(b => { b.done = !!t.done[b.key]; });
+  return { blocks, t, picks, bat };
+}
+
+function markBlock(key, val){
+  setTodayBlock(key, val);
+  openDailyPlanSection[key] = false;
+  go("daily-plan");
+}
+function continueToday(key){
+  if(key === "bat"){ go("bat-program"); return; }
+  Object.keys(openDailyPlanSection).forEach(k => openDailyPlanSection[k] = false);
+  openDailyPlanSection[key] = true;
+  go("daily-plan");
+  const el = document.getElementById("block-" + key);
+  if(el && el.scrollIntoView) el.scrollIntoView({ block:"start", behavior:"smooth" });
+}
+function resetToday(){
+  saveDailyPicks([]);
+  saveToday({ date: todayISO(), done:{}, logged:false });
+  Object.keys(openDailyPlanSection).forEach(k => openDailyPlanSection[k] = false);
+  go("daily-plan");
+}
+
+// Inner rows for Warm-Up / Cool-Down / Tee -- same video toggles as v41-v47.
+function warmupCatTag(catName){
+  if(catName.startsWith("Movement Prep")) return "MOVEMENT PREP";
+  if(catName.startsWith("Cool-Down")) return "COOL-DOWN";
+  return "WARM-UP";
+}
+function dpVideoRows(catsWithIdx){
+  let h = "";
+  catsWithIdx.forEach(([c, ci]) => {
+    c.items.forEach((item, ii) => {
+      const key = "warmup-" + ci + "-" + ii;
+      const open = !!openInlineVideo[key];
+      h += `<div class="body-row">
+        <div class="body-row-text">${exTagPill(warmupCatTag(c.name))}<div class="body-row-name">${item.name}</div></div>
+        <button class="ex-icon-btn ${open?'open':''}" aria-label="Watch video" onclick="toggleInlineVideo('${key}','warmup','daily-plan')">${icon('monitor')}</button>
+      </div>`;
+      if(open) h += `<div class="ex-panel">${inlineVideoBody(item.video)}</div>`;
+    });
+  });
+  return h;
+}
+function dpTeeRows(){
+  let h = "";
+  TEE.stations.forEach((s, si) => {
+    const key = "tee-" + si;
+    const open = !!openInlineVideo[key];
+    h += `<div class="body-row">
+      <div class="body-row-text">${exTagPill("TEE WORK")}<div class="body-row-name">${s.name}</div></div>
+      <button class="ex-icon-btn ${open?'open':''}" aria-label="Watch video" onclick="toggleInlineVideo('${key}','tee','daily-plan')">${icon('monitor')}</button>
+    </div>`;
+    if(open) h += `<div class="ex-panel">${inlineVideoBody(s.video)}</div>`;
+  });
+  return h;
+}
+function dpDrillRows(picks){
+  return picks.map((it, i) => `<div class="body-row">
+      <div class="body-row-text"><div class="body-row-name">${it.drill}</div><div class="body-row-meta">${it.catName}</div></div>
+      <button class="ex-icon-btn" aria-label="Remove ${it.drill.replace(/"/g,'&quot;')}" onclick="removeDailyPick(${i})">&times;</button>
+    </div>`).join("") +
+    `<div class="body-row"><a href="#" class="text-link" onclick="go('drills-library');return false;">+ Add more drills</a></div>`;
+}
+
+function renderDailyPlan(){
+  const { blocks, t, picks, bat } = todayBlocks();
+  const sessionLog = loadSessionLog();
+  const total = blocks.length;
+  const doneN = blocks.filter(b => b.done).length;
+  const next = blocks.find(b => !b.done);
+  const now = new Date();
+  const dateStr = now.toLocaleDateString(undefined, { weekday:"short" }) + " · " + now.toLocaleDateString(undefined, { month:"short", day:"numeric" });
+  const batActive = bat.started && bat.week <= WEIGHTED_BAT.weeks.length;
+  const ctxLine = batActive ? `Bat week ${bat.week} · Day ${Math.min(bat.currentDay,2)+1}` : `${total} blocks`;
+
+  const warmupCats = WARMUP.categories.map((c,ci) => [c,ci]).filter(([c]) => !c.name.startsWith("Cool-Down"));
+  const cooldownCats = WARMUP.categories.map((c,ci) => [c,ci]).filter(([c]) => c.name.startsWith("Cool-Down"));
+  const bodyFor = key => key === "warmup" ? dpVideoRows(warmupCats)
+                    : key === "tee" ? dpTeeRows()
+                    : key === "drills" ? dpDrillRows(picks)
+                    : key === "cooldown" ? dpVideoRows(cooldownCats) : "";
+
+  let html = `<section class="today-hero night">
+    <div class="eyebrow">${dateStr}</div>
+    <h1>${t.logged ? "Work's in." : "Today's Session"}</h1>
+    <div class="hero-meta">${t.logged ? "That's the job. See you tomorrow." : ctxLine}</div>
+    <div class="today-progress" role="img" aria-label="${doneN} of ${total} done">
+      <div class="today-track"><div class="today-fill" style="width:${Math.round(100*doneN/total)}%"></div></div>
+      <span>${doneN} of ${total} done</span>
+    </div>
+  </section>`;
+
+  html += `<ol class="block-list">` + blocks.map((b, i) => {
+    const isNext = !t.logged && next && b.key === next.key;
+    const open = !!openDailyPlanSection[b.key] && !b.link;
+    const state = b.done ? "done" : (isNext ? "next" : "todo");
+    const marker = b.done ? icon("check") : String(i+1);
+    const meta = b.done ? "Done" : (isNext ? b.meta + " · up next" : b.meta);
+    const action = b.link ? `go('bat-program')` : `toggleDailyPlanSection('${b.key}')`;
+    let li = `<li class="block ${state}${open?' open':''}" id="block-${b.key}">
+      <button class="block-row" onclick="${action}"${b.link ? '' : ` aria-expanded="${open}"`}>
+        <span class="block-marker">${marker}</span>
+        <span class="block-text"><span class="block-name">${b.name}</span><span class="block-meta">${meta}</span></span>
+        <span class="block-chev">${icon(b.link ? "chevronright" : "chevrondown")}</span>
+      </button>`;
+    if(b.key === "drills" && !open && !b.done){
+      li += `<div class="chip-row">` + picks.map(p => `<span class="chip">${p.drill.split(" — ")[0]}</span>`).join("") + `</div>`;
+    }
+    if(open){
+      li += `<div class="block-body">${bodyFor(b.key)}
+        <div class="block-actions">${b.done
+          ? `<button class="btn btn-ghost" onclick="markBlock('${b.key}',false)">Undo</button>`
+          : `<button class="btn btn-primary" onclick="markBlock('${b.key}',true)">Mark done</button>`}</div>
+      </div>`;
+    }
+    return li + `</li>`;
+  }).join("") + `</ol>`;
+
+  html += `<div class="link-row">
+    ${picks.length ? '' : `<a href="#" class="text-link" onclick="go('drills-library');return false;">+ Add drills</a>`}
+    ${batActive || t.done.bat ? '' : `<a href="#" class="text-link" onclick="go('bat-program');return false;">+ Start the weighted bat program</a>`}
+    <button class="text-btn" onclick="resetToday()">Reset today</button>
+  </div>`;
+
+  html += `<div class="cta-dock">` + (t.logged
+    ? `<button class="btn btn-ghost cta" disabled>${icon("check")} Logged</button>`
+    : next
+      ? `<button class="btn btn-primary cta" onclick="continueToday('${next.key}')">Continue · ${next.name}</button>`
+      : `<button class="btn btn-primary cta" onclick="completeHittingSession()">Log the work</button>`) + `</div>`;
+
+  html += `<h2 class="section-label">Sessions logged</h2>`;
+  if(sessionLog.length === 0){
+    html += `<div class="card"><div class="phil-text" style="font-size:14px;color:var(--text-dim);">Nothing logged yet. Finish today's work, then hit Log the work.</div></div>`;
+  } else {
+    const recent = sessionLog.slice(-10).reverse();
+    html += `<div class="card"><div class="card-head"><div class="card-title">${sessionLog.length} session${sessionLog.length===1?'':'s'} logged</div><div class="card-tag">Most recent first</div></div>` +
+      recent.map(s => {
+        const d = new Date(s.date);
+        const dateStr2 = d.toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'});
+        const timeStr = d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+        return `<div class="simple-check-row"><span><div class="label">${dateStr2} — ${timeStr}</div><div class="desc">${s.drillCount} drill${s.drillCount===1?'':'s'}${s.batWeek ? ' · Bat Week '+s.batWeek : ''}</div></span></div>`;
+      }).join("") + `</div>`;
+  }
+  return html;
+}
+
+/* ======================= TRAIN (Lift + Bat) ======================= */
+let trainOpenEx = {};     // ctxKey -> exercise index the athlete tapped open
+let trainInfoOpen = false;
+let openExNotes = {};
+let pickerWeek = null;
+
+function trainSwitch(active){
+  return `<div class="seg" role="group" aria-label="Lift or bat">
+    <button class="seg-btn ${active==='strength-hub'?'active':''}" aria-pressed="${active==='strength-hub'}" onclick="go('strength-hub')">Lift</button>
+    <button class="seg-btn ${active==='bat-program'?'active':''}" aria-pressed="${active==='bat-program'}" onclick="go('bat-program')">Bat</button>
+  </div>`;
+}
+function toggleTrainInfo(view){ trainInfoOpen = !trainInfoOpen; go(view); }
+function openTrainEx(ctxKey, idx, view){ trainOpenEx[ctxKey] = idx; go(view); }
+function toggleExNotes(key, view){ openExNotes[key] = !openExNotes[key]; go(view); }
+
+function workoutHeader(o){
+  return `<div class="wk-head">
+    <div class="wk-head-text">
+      <div class="eyebrow">${o.eyebrow}</div>
+      <button class="wk-title" onclick="${o.picker}" aria-label="Pick week and day">${o.title}${icon('chevrondown')}</button>
+      ${o.sub ? `<div class="wk-sub">${o.sub}</div>` : ''}
+    </div>
+    <button class="ex-icon-btn ${trainInfoOpen?'open':''}" aria-label="${o.infoLabel}" onclick="toggleTrainInfo('${o.view}')">${icon('info')}</button>
+    <button class="ex-icon-btn" aria-label="More options" onclick="${o.menu}">${icon('more')}</button>
+  </div>`;
+}
+function segProgress(states, label){
+  return `<div class="seg-progress-wrap"><div class="seg-progress">` + states.map(s => `<span class="${s}"></span>`).join("") + `</div><div class="seg-progress-label">${label}</div></div>`;
+}
+
+// Renders the exercise stack: compact rows, one open card, "Up next" label.
+function exerciseStack(exs, openIdx, ctxKey, view){
+  let html = `<div class="ex-stack">`;
+  let shownUpNext = false;
+  exs.forEach(ex => {
+    if(ex.idx === openIdx){
+      html += `<div class="ex-card" id="ex-open">
+        <div class="ex-card-top">
+          <div class="ex-card-id">${ex.tag}<h3 class="ex-name">${ex.name}</h3>${ex.sub ? `<div class="ex-sub">${ex.sub}</div>` : ''}</div>
+          <div class="ex-icons">${ex.icons}</div>
+        </div>
+        ${ex.panels}
+        ${ex.notes}
+        <div class="set-list">${ex.rows}</div>
+      </div>`;
+      return;
+    }
+    if(!ex.allLogged && openIdx !== -1 && ex.idx > openIdx && !shownUpNext){
+      html += `<div class="eyebrow up-next">Up next</div>`; shownUpNext = true;
+    }
+    html += `<button class="ex-row ${ex.allLogged?'done':''}" onclick="openTrainEx('${ctxKey}',${ex.idx},'${view}')">
+      <span class="ex-row-mark">${ex.allLogged ? icon('check') : ''}</span>
+      <span class="ex-row-name">${ex.shortName}</span>
+      <span class="ex-row-meta">${ex.allLogged ? ex.summary : ex.target}</span>
+    </button>`;
+  });
+  return html + `</div>`;
+}
+function pickOpenIdx(exs, ctxKey){
+  const explicit = trainOpenEx[ctxKey];
+  if(explicit !== undefined && exs[explicit]) return explicit;
+  const firstOpen = exs.find(e => !e.allLogged);
+  return firstOpen ? firstOpen.idx : -1;
+}
+
+/* ---------- Lift (Strength & Conditioning) ---------- */
+function scCtxKey(track, week, day){ return `sc-${track}-${week}-${day}`; }
+
+function renderStrengthHub(){
+  const p = loadScProgress();
+  const track = p[scTab];
+  const tabLabel = SC_TABS.find(t => t.id === scTab).label;
+  const generic = scBlock(scTab);
+
+  let html = `<div class="train-wrap">` + trainSwitch('strength-hub');
+
+  if(!track.started){
+    html += `<div class="seg" role="group" aria-label="Season" style="margin-top:12px;">` + SC_TABS.map(t => `<button class="seg-btn ${t.id===scTab?'active':''}" aria-pressed="${t.id===scTab}" onclick="setScTab('${t.id}')">${t.label}</button>`).join("") + `</div>`;
+    html += `<div class="card" style="margin-top:16px;"><div class="eyebrow">Strength &amp; Conditioning</div><h2 class="start-title">Start ${tabLabel}</h2><div class="phil-text" style="font-size:14px;margin-bottom:14px;">${generic.focus}</div>
+      <div class="disclaimer-inline">Heads up: this section involves heavy loading and real injury risk. Train within your ability and stop if anything hurts. Not medical advice — see a doctor before starting if you're unsure.</div>
+      <button class="btn btn-primary" style="width:auto;padding:10px 22px;" onclick="startScTrack('${scTab}')">Start ${tabLabel}</button></div></div>`;
+    return html;
+  }
+
+  const cap = SC_TOTAL_WEEKS[scTab];
+  const blockDone = cap && track.week > cap;
+  const maxWeek = blockDone ? cap : track.week;
+  const viewWeek = (scViewWeek[scTab] && scViewWeek[scTab] <= maxWeek) ? scViewWeek[scTab] : maxWeek;
+  const meta = scBlockMetaForWeek(scTab, viewWeek);
+  const days = scDaysForWeek(scTab, viewWeek);
+  const defaultDay = (viewWeek === track.week && !blockDone) ? track.currentDay : 0;
+  const di = (scViewDay[scTab+"-"+viewWeek] !== undefined) ? scViewDay[scTab+"-"+viewWeek] : defaultDay;
+  const d = days[di];
+  const dayDone = isScDayDone(p, scTab, viewWeek, di);
+  const reviewing = (!blockDone && viewWeek !== track.week) || (viewWeek === track.week && di !== track.currentDay && !blockDone);
+  const rir = meta.weekInBlock ? scRirLabel(meta.weekInBlock, track.trainingAge) : "";
+  const eyebrow = scTab === "offseason"
+    ? `${tabLabel} · Block ${meta.blockIndex+1}${rir ? ' · ' + rir : ''}${reviewing ? ' · Reviewing' : ''}`
+    : `${tabLabel}${reviewing ? ' · Reviewing' : ''}`;
+  const dayTitle = d.day.split(" — ");
+
+  if(blockDone){
+    html += `<div class="card" style="margin-top:16px;"><div class="eyebrow">${tabLabel}</div><h2 class="start-title">Block complete</h2><div class="phil-text" style="font-size:14px;margin-bottom:14px;">You've cleared all ${cap} weeks. Pick any week above to review it, or start the block over from Week 1.</div><button class="btn btn-primary" style="width:auto;padding:10px 20px;" onclick="startOverScTrack('${scTab}')">Start over</button></div>`;
+  }
+
+  // build exercise models
+  const ctxKey = scCtxKey(scTab, viewWeek, di);
+  const exs = d.items.map((item, exIdx) => {
+    const parsed = parseSets(item.sets);
+    const effectiveName = getSwappedName(scTab, di, exIdx, item.name);
+    const options = [item.name, ...(item.alts||[])];
+    const swapCacheKey = scTab+"|"+di+"|"+exIdx;
+    swapOptionsCache[swapCacheKey] = { scTab, di, exIdx, options, effectiveName, baseName: item.name };
+    const effortNote = item.power ? "Power — every rep with intent, stop when bar speed drops" : rir;
+    const exKey = "sc-"+scTab+"-"+di+"-"+exIdx;
+    const states = Array.from({length: parsed.count}, (_, s) => getSetState(p, scTab, viewWeek, di, exIdx, s));
+    const allLogged = states.every(st => st.logged);
+    const firstW = states.find(st => st.weight);
+    const summary = `${parsed.count} × ${parsed.label}${firstW ? ' @ ' + firstW.weight : ''}`;
+    let panels = "";
+    if(openExVideo[exKey]) panels += `<div class="ex-panel">${inlineVideoBody(resolveVideo(effectiveName, item.video))}</div>`;
+    if(openExHistory[exKey]) panels += `<div class="ex-panel">${historyPanelHtml(getScExerciseHistory(scTab, di, exIdx, effectiveName, blockDone ? cap : track.week))}</div>`;
+    const rows = states.map((st, s) => `<div class="set-line ${st.logged?'logged':''}">
+        <span class="set-label">Set ${s+1}</span>
+        <input type="text" inputmode="decimal" value="${st.weight}" placeholder="lbs" aria-label="Set ${s+1} weight" onchange="updateSetField('${scTab}',${viewWeek},${di},${exIdx},${s},'weight',this.value)">
+        <input type="text" inputmode="numeric" value="${st.reps}" placeholder="${parsed.labels ? parsed.labels[s] : parsed.label}" aria-label="Set ${s+1} reps" onchange="updateSetField('${scTab}',${viewWeek},${di},${exIdx},${s},'reps',this.value)">
+        <button class="set-check ${st.logged?'done':''}" aria-label="${st.logged ? 'Set '+(s+1)+' logged' : 'Log set '+(s+1)}" aria-pressed="${st.logged}" onclick="toggleSetLog('${scTab}',${viewWeek},${di},${exIdx},${s})">${st.logged ? icon('check') : ''}</button>
+      </div>`).join("");
+    return {
+      idx: exIdx, name: effectiveName, shortName: effectiveName, allLogged, summary,
+      target: `${parsed.count} × ${parsed.label}`,
+      tag: exTagPill(exerciseTag(effectiveName)),
+      sub: [item.note, effortNote].filter(Boolean).join(" · "),
+      icons: `<button class="ex-icon-btn ${openExVideo[exKey]?'open':''}" aria-label="Watch video" onclick="toggleExVideo('${exKey}','strength-hub')">${icon('monitor')}</button>
+              <button class="ex-icon-btn ${openExHistory[exKey]?'open':''}" aria-label="View history" onclick="toggleExHistory('${exKey}','strength-hub')">${icon('history')}</button>
+              <button class="ex-icon-btn" aria-label="Swap exercise" onclick="openSwapSheet('${swapCacheKey}')">${icon('refresh')}</button>`,
+      panels, notes: "",
+      rows: `<div class="set-line head"><span></span><span>Weight</span><span>Reps</span><span>Log</span></div>` + rows,
+    };
+  });
+  const openIdx = dayDone && trainOpenEx[ctxKey] === undefined ? -1 : pickOpenIdx(exs, ctxKey);
+  const doneCount = exs.filter(e => e.allLogged).length;
+
+  html += workoutHeader({
+    eyebrow, title: `Week ${viewWeek} · Day ${di+1}`, sub: dayTitle[1] || "",
+    picker: "openScPicker()", menu: "openScMenu()", infoLabel: "Block focus", view: "strength-hub",
+  });
+  html += segProgress(exs.map(e => e.allLogged ? "done" : (e.idx === openIdx ? "now" : "")), `${doneCount} of ${exs.length} exercises`);
+  if(trainInfoOpen) html += `<div class="card info-card"><div class="eyebrow">${meta.label || tabLabel}</div><div class="phil-text" style="font-size:14px;">${meta.focus}</div></div>`;
+  html += exerciseStack(exs, openIdx, ctxKey, "strength-hub");
+  html += `<div class="finish-row">${dayDone
+    ? `<button class="btn btn-ghost cta" disabled>${icon('check')} Day complete</button>`
+    : `<button class="btn btn-ghost cta" onclick="completeDay('${scTab}',${viewWeek},${di})">Finish day</button>`}</div>`;
+  return html + `</div>`;
+}
+
+function openScPicker(sheetWeek){
+  const p = loadScProgress();
+  const track = p[scTab];
+  if(!track.started) return;
+  const cap = SC_TOTAL_WEEKS[scTab];
+  const blockDone = cap && track.week > cap;
+  const maxWeek = blockDone ? cap : track.week;
+  const viewWeek = (scViewWeek[scTab] && scViewWeek[scTab] <= maxWeek) ? scViewWeek[scTab] : maxWeek;
+  const w = sheetWeek || viewWeek;
+  const days = scDaysForWeek(scTab, w);
+  openSheet(`<div class="swap-sheet-title">Pick a day</div>
+    <div class="seg" role="group" aria-label="Season" style="margin-bottom:14px;">` + SC_TABS.map(t => `<button class="seg-btn ${t.id===scTab?'active':''}" aria-pressed="${t.id===scTab}" onclick="setScTab('${t.id}');openScPicker()">${t.label}</button>`).join("") + `</div>
+    <div class="sheet-weeks">` + Array.from({length:maxWeek}, (_,i) => i+1).map(n => `<button class="week-tab ${n===w?'active':''}" onclick="openScPicker(${n})">Wk ${n}${isScWeekDone(p, scTab, n) ? ' ' + icon('check') : ''}</button>`).join("") + `</div>` +
+    days.map((d, di) => `<button class="swap-option" onclick="pickScDay(${w},${di})"><span>${d.day}</span>${isScDayDone(p, scTab, w, di) ? icon('check') : ''}</button>`).join("") +
+    sheetCancel());
+}
+function pickScDay(w, di){ scViewWeek[scTab] = w; scViewDay[scTab+"-"+w] = di; closeSwapSheet(); go("strength-hub"); }
+function openScMenu(){
+  const label = SC_TABS.find(t => t.id === scTab).label;
+  openSheet(`<div class="swap-sheet-title">${label}</div>
+    <button class="swap-option" onclick="closeSwapSheet();resetScTrack('${scTab}')">Reset ${label} progress</button>
+    <button class="swap-option" onclick="closeSwapSheet();go('profile')">Training experience</button>` + sheetCancel());
+}
+
+/* ---------- Bat (Weighted Bat Program) ---------- */
+function renderBatProgram(){
+  const p = loadBatProgram();
+  const totalWeeks = WEIGHTED_BAT.weeks.length;
+  let html = `<div class="train-wrap">` + trainSwitch('bat-program');
+
+  const notesHtml = WEIGHTED_BAT_NOTES.map(n => `<div style="margin-top:16px;"><div class="eyebrow">${n.tag}</div><div class="card-title" style="margin:4px 0 6px;">${n.h}</div><div class="phil-text" style="font-size:14px;">${n.body}</div></div>`).join("");
+
+  if(!p.started){
+    html += `<div class="card" style="margin-top:16px;"><div class="eyebrow">Weighted Bat Program</div><h2 class="start-title">Start the 6-week block</h2><div class="phil-text" style="font-size:14px;margin-bottom:14px;">${WEIGHTED_BAT.overview}</div>
+      <div class="disclaimer-inline">Heads up: overload/underload bat work involves real injury risk, especially with the heavier bats. Train within your ability and stop if anything hurts. Not medical advice — see a doctor before starting if you're unsure.</div>
+      <button class="btn btn-primary" style="width:auto;padding:10px 22px;" onclick="startBatProgram()">Start program</button></div>
+      <div class="card"><div class="card-head" style="margin-bottom:0;"><div class="card-title">Program notes &amp; safety</div><button class="btn btn-ghost" style="width:auto;padding:6px 14px;font-size:13px;" onclick="toggleBatNotes()">${batNotesOpen ? 'Hide' : 'Show'}</button></div>${batNotesOpen ? notesHtml : ''}</div></div>`;
+    return html;
+  }
+
+  const blockDone = p.week > totalWeeks;
+  const maxWeek = blockDone ? totalWeeks : p.week;
+  const viewWeek = (batViewWeek && batViewWeek <= maxWeek) ? batViewWeek : maxWeek;
+  const meta = batMetaForWeek(viewWeek);
+  const days = batDaysForWeek(viewWeek);
+  const defaultDay = (viewWeek === p.week && !blockDone) ? p.currentDay : 0;
+  const di = (batViewDay[viewWeek] !== undefined) ? batViewDay[viewWeek] : defaultDay;
+  const d = days[di];
+  const dayDone = isBatDayDone(p, viewWeek, di);
+  const reviewing = !blockDone && (viewWeek !== p.week || di !== p.currentDay);
+  const phaseName = meta.phase.charAt(0).toUpperCase() + meta.phase.slice(1);
+
+  if(blockDone){
+    html += `<div class="card" style="margin-top:16px;"><div class="eyebrow">Weighted Bat Program</div><h2 class="start-title">Block complete</h2><div class="phil-text" style="font-size:14px;margin-bottom:14px;">You've cleared all ${totalWeeks} weeks. Compare your start and end numbers on Progress, or start the block over from Week 1.</div><button class="btn btn-primary" style="width:auto;padding:10px 20px;" onclick="startOverBatProgram()">Start over</button></div>`;
+  }
+
+  const ctxKey = `bat-${viewWeek}-${di}`;
+  const exs = d.items.map((item, exIdx) => {
+    const parsed = parseSets(item.sets);
+    const parts = item.name.split(" — ");
+    const unit = /ball/i.test(item.name) ? "contacts" : "swings";
+    const exKey = "bat-"+di+"-"+exIdx;
+    const states = Array.from({length: parsed.count}, (_, s) => getBatSetState(p, viewWeek, di, exIdx, s));
+    const allLogged = states.every(st => st.logged);
+    const targets = parsed.labels || Array.from({length: parsed.count}, () => parsed.label);
+    const total = targets.reduce((n,t) => n + (parseInt(t,10) || 0), 0);
+    let panels = "";
+    if(openExVideo[exKey]) panels += `<div class="ex-panel">${inlineVideoBody(item.video)}</div>`;
+    if(openExHistory[exKey]) panels += `<div class="ex-panel">${historyPanelHtml(getBatExerciseHistory(di, exIdx, item.name, blockDone ? totalWeeks : p.week))}</div>`;
+    const notes = item.note ? `<button class="notes-toggle" aria-expanded="${!!openExNotes[exKey]}" onclick="toggleExNotes('${exKey}','bat-program')"><span>Coaching notes</span>${icon('chevrondown')}</button>${openExNotes[exKey] ? `<div class="notes-body">${item.note}</div>` : ''}` : "";
+    const rows = states.map((st, s) => `<div class="set-line bat ${st.logged?'logged':''}">
+        <span class="set-label">Set ${s+1}</span>
+        <span class="set-target">${targets[s]} ${unit}</span>
+        <button class="set-check ${st.logged?'done':''}" aria-label="${st.logged ? 'Set '+(s+1)+' logged' : 'Log set '+(s+1)}" aria-pressed="${st.logged}" onclick="toggleBatSetLog(${viewWeek},${di},${exIdx},${s})">${st.logged ? icon('check') : ''}</button>
+      </div>`).join("");
+    return {
+      idx: exIdx, name: parts[0], shortName: parts.join(" · "), allLogged,
+      summary: total ? `${total} ${unit}` : `${parsed.count} sets`,
+      target: parsed.labels ? parsed.labels.join(" / ") : `${parsed.count} × ${parsed.label}`,
+      tag: exTagPill(batExerciseTag(item.name)),
+      sub: parts[1] || "",
+      icons: `<button class="ex-icon-btn ${openExVideo[exKey]?'open':''}" aria-label="Watch video" onclick="toggleExVideo('${exKey}','bat-program')">${icon('monitor')}</button>
+              <button class="ex-icon-btn ${openExHistory[exKey]?'open':''}" aria-label="View history" onclick="toggleExHistory('${exKey}','bat-program')">${icon('history')}</button>`,
+      panels, notes, rows,
+    };
+  });
+  const openIdx = dayDone && trainOpenEx[ctxKey] === undefined ? -1 : pickOpenIdx(exs, ctxKey);
+  const doneCount = exs.filter(e => e.allLogged).length;
+
+  html += workoutHeader({
+    eyebrow: `Weighted Bat · ${phaseName}${reviewing ? ' · Reviewing' : ''}`,
+    title: `Week ${viewWeek} · Day ${di+1}`, sub: "",
+    picker: "openBatPicker()", menu: "openBatMenu()", infoLabel: "Program notes and safety", view: "bat-program",
+  });
+  html += segProgress(exs.map(e => e.allLogged ? "done" : (e.idx === openIdx ? "now" : "")), `${doneCount} of ${exs.length} · heavy to light`);
+  if(trainInfoOpen) html += `<div class="card info-card"><div class="eyebrow">${meta.focus}</div><div class="phil-text" style="font-size:14px;">${BAT_PHASE_SUB[meta.phase] || ''}</div>${notesHtml}</div>`;
+  html += exerciseStack(exs, openIdx, ctxKey, "bat-program");
+  html += `<div class="finish-row">${dayDone
+    ? `<button class="btn btn-ghost cta" disabled>${icon('check')} Bat day complete</button>`
+    : `<button class="btn btn-ghost cta" onclick="completeBatDay(${viewWeek},${di})">Finish bat day</button>`}</div>`;
+  return html + `</div>`;
+}
+
+function openBatPicker(sheetWeek){
+  const p = loadBatProgram();
+  if(!p.started) return;
+  const totalWeeks = WEIGHTED_BAT.weeks.length;
+  const maxWeek = p.week > totalWeeks ? totalWeeks : p.week;
+  const viewWeek = (batViewWeek && batViewWeek <= maxWeek) ? batViewWeek : maxWeek;
+  const w = sheetWeek || viewWeek;
+  const days = batDaysForWeek(w);
+  openSheet(`<div class="swap-sheet-title">Pick a day</div>
+    <div class="sheet-weeks">` + Array.from({length:maxWeek}, (_,i) => i+1).map(n => `<button class="week-tab ${n===w?'active':''}" onclick="openBatPicker(${n})">Wk ${n}${isBatWeekDone(p, n) ? ' ' + icon('check') : ''}</button>`).join("") + `</div>
+    <div class="eyebrow" style="margin:4px 0 6px;">${batMetaForWeek(w).focus}</div>` +
+    days.map((d, di) => `<button class="swap-option" onclick="pickBatDay(${w},${di})"><span>${d.day}</span>${isBatDayDone(p, w, di) ? icon('check') : ''}</button>`).join("") +
+    sheetCancel());
+}
+function pickBatDay(w, di){ batViewWeek = w; batViewDay[w] = di; closeSwapSheet(); go("bat-program"); }
+function openBatMenu(){
+  openSheet(`<div class="swap-sheet-title">Weighted Bat Program</div>
+    <button class="swap-option" onclick="closeSwapSheet();resetBatProgram()">Reset Weighted Bat Program</button>` + sheetCancel());
 }
 
 /* ---------------------- Boot ------------------------------------------------- */
