@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Top Training</title>
-<!-- build v50 -->
+<!-- build v51 -->
 <meta name="theme-color" content="#1F5AA6">
 <script>try{if(localStorage.getItem("bt_theme")==="night")document.documentElement.classList.add("night");}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20role%3D%22img%22%20aria-label%3D%22Blue%20Top%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314181D%22/%3E%3Crect%20x%3D%225%22%20y%3D%2221%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23C4844A%22/%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23E7E2D6%22/%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%231F5AA6%22/%3E%3Crect%20x%3D%2221.25%22%20y%3D%224.5%22%20width%3D%221.5%22%20height%3D%2212%22%20fill%3D%22%23F6F3EC%22/%3E%3Crect%20x%3D%2220.6%22%20y%3D%224.5%22%20width%3D%222.8%22%20height%3D%222.4%22%20fill%3D%22%231F5AA6%22/%3E%3Cpath%20d%3D%22M5.5%206.2%20H21.9%22%20fill%3D%22none%22%20stroke%3D%22%23F6F3EC%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22square%22/%3E%3C/svg%3E">
@@ -58,14 +58,16 @@
   --bg:var(--asphalt); --panel:var(--dugout); --panel2:var(--asphalt);
   --border:var(--dugout-line); --rule:var(--chalk);
   --text:var(--chalk); --text-dim:var(--galvanized); --text-mute:var(--galvanized);
-  /* v50: Josh -- less black and blue at night. Clay leads (buttons, active
-     tabs, links, focus), chalk marks done, Today's header is an orange band. */
-  --accent:var(--clay); --on-accent:var(--asphalt);
-  --accent-hover:var(--limestone); --accent-press:var(--limestone);
-  --accent-text:var(--clay); --focus:var(--clay); --ring:var(--galvanized);
+  /* v51: Josh -- night view: less black and blue (v50), then less orange,
+     more sand. Limestone ("sand") leads buttons, active tabs, focus and the
+     Today header; clay stays only as a small accent (links, active tab label,
+     progress fill); chalk marks done. */
+  --accent:var(--limestone); --on-accent:var(--asphalt);
+  --accent-hover:var(--chalk); --accent-press:var(--chalk);
+  --accent-text:var(--clay); --focus:var(--limestone); --ring:var(--galvanized);
   --confirm:var(--chalk); --on-confirm:var(--asphalt);
-  --hero-bg:var(--clay); --hero-text:var(--asphalt); --hero-meta:var(--dugout);
-  --hero-track:rgba(20,24,29,0.25); --hero-fill:var(--asphalt);
+  --hero-bg:var(--limestone); --hero-text:var(--asphalt); --hero-meta:var(--gravel);
+  --hero-track:rgba(20,24,29,0.15); --hero-fill:var(--clay);
   --card-shadow:var(--shadow-card-night);
   color:var(--text);
 }
@@ -665,7 +667,7 @@ const ICONS = {
   more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
   train:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
 };
-const APP_VERSION = "v50";
+const APP_VERSION = "v51";
 function icon(name){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>'; }
 
 /* ---------------------- Sample content (6 categories) ------------------ */
