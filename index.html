@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Top Training</title>
-<!-- build v49 -->
+<!-- build v50 -->
 <meta name="theme-color" content="#1F5AA6">
 <script>try{if(localStorage.getItem("bt_theme")==="night")document.documentElement.classList.add("night");}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20role%3D%22img%22%20aria-label%3D%22Blue%20Top%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314181D%22/%3E%3Crect%20x%3D%225%22%20y%3D%2221%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23C4844A%22/%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23E7E2D6%22/%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%231F5AA6%22/%3E%3Crect%20x%3D%2221.25%22%20y%3D%224.5%22%20width%3D%221.5%22%20height%3D%2212%22%20fill%3D%22%23F6F3EC%22/%3E%3Crect%20x%3D%2220.6%22%20y%3D%224.5%22%20width%3D%222.8%22%20height%3D%222.4%22%20fill%3D%22%231F5AA6%22/%3E%3Cpath%20d%3D%22M5.5%206.2%20H21.9%22%20fill%3D%22none%22%20stroke%3D%22%23F6F3EC%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22square%22/%3E%3C/svg%3E">
@@ -49,15 +49,23 @@
   --confirm:var(--clay); --on-confirm:var(--asphalt);
   --card-shadow:var(--shadow-card);
   --video-bg:var(--asphalt);
+  /* v50: Josh -- more black, blue and orange in day view. Today's header is a
+     deep blue band with an orange progress bar; the app frame is asphalt. */
+  --hero-bg:var(--keel); --hero-text:var(--chalk); --hero-meta:var(--limestone);
+  --hero-track:rgba(246,243,236,0.22); --hero-fill:var(--clay);
 }
 .night{
   --bg:var(--asphalt); --panel:var(--dugout); --panel2:var(--asphalt);
   --border:var(--dugout-line); --rule:var(--chalk);
   --text:var(--chalk); --text-dim:var(--galvanized); --text-mute:var(--galvanized);
-  --accent-hover:var(--marking);
-  /* Stake Blue text is too dark to read on asphalt (2.6:1), so night text
-     links/labels and the focus ring use Marking Blue; fills stay Stake Blue. */
-  --accent-text:var(--marking); --focus:var(--marking); --ring:var(--galvanized);
+  /* v50: Josh -- less black and blue at night. Clay leads (buttons, active
+     tabs, links, focus), chalk marks done, Today's header is an orange band. */
+  --accent:var(--clay); --on-accent:var(--asphalt);
+  --accent-hover:var(--limestone); --accent-press:var(--limestone);
+  --accent-text:var(--clay); --focus:var(--clay); --ring:var(--galvanized);
+  --confirm:var(--chalk); --on-confirm:var(--asphalt);
+  --hero-bg:var(--clay); --hero-text:var(--asphalt); --hero-meta:var(--dugout);
+  --hero-track:rgba(20,24,29,0.25); --hero-fill:var(--asphalt);
   --card-shadow:var(--shadow-card-night);
   color:var(--text);
 }
@@ -70,7 +78,7 @@ a{color:var(--accent-text);text-underline-offset:2px;transition:color var(--moti
 a:hover{color:var(--accent-hover);}
 button{font-family:inherit;cursor:pointer;min-height:var(--tap);}
 input,select{font-family:inherit;}
-input[type=checkbox]{accent-color:var(--stake);}
+input[type=checkbox]{accent-color:var(--accent);}
 ::selection{background:var(--stake);color:var(--chalk);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
 ::-webkit-scrollbar{width:8px;height:8px;}
@@ -288,7 +296,7 @@ input[type=checkbox]{accent-color:var(--stake);}
 .video-empty-inline{font-size:13px;color:var(--text-dim);margin-top:8px;padding:10px 12px;background:var(--panel2);border-radius:var(--radius);}
 .video-link-inline{display:inline-block;margin-top:8px;font-size:14px;color:var(--accent-text);font-weight:600;}
 .empty-state{text-align:center;padding:50px 20px;color:var(--text-dim);}
-.section-label{font-family:var(--font-display);font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:0.01em;color:var(--text);margin:32px 0 12px;font-weight:800;padding-bottom:8px;border-bottom:2px solid var(--rule);}
+.section-label{font-family:var(--font-display);font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:0.01em;color:var(--text);margin:32px 0 12px;font-weight:800;padding-bottom:8px;border-bottom:3px solid var(--clay);}
 .section-label:first-child{margin-top:0;}
 .hint{font-size:13px;color:var(--text-dim);margin-top:10px;}
 .top-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px;}
@@ -310,13 +318,13 @@ input[type=checkbox]{accent-color:var(--stake);}
 .me-btn:hover{border-color:var(--accent);color:var(--accent-text);}
 
 /* Today */
-.today-hero{margin:-28px -36px 0;padding:28px 36px 52px;background:var(--bg);color:var(--text);}
+.today-hero{margin:-28px -36px 0;padding:28px 36px 52px;background:var(--hero-bg);color:var(--hero-text);}
 .today-hero h1{font-family:var(--font-display);font-weight:800;font-size:52px;line-height:1;text-transform:uppercase;letter-spacing:0.01em;margin:8px 0 6px;}
-.today-hero .eyebrow{color:var(--galvanized);}
-.today-hero .hero-meta{font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--galvanized);}
-.today-progress{display:flex;align-items:center;gap:12px;margin-top:18px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--chalk);white-space:nowrap;}
-.today-track{flex:1;height:6px;border-radius:3px;overflow:hidden;background:var(--dugout-line);}
-.today-fill{height:6px;background:var(--clay);transition:width var(--motion);}
+.today-hero .eyebrow{color:var(--hero-meta);}
+.today-hero .hero-meta{font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--hero-meta);}
+.today-progress{display:flex;align-items:center;gap:12px;margin-top:18px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--hero-text);white-space:nowrap;}
+.today-track{flex:1;height:6px;border-radius:3px;overflow:hidden;background:var(--hero-track);}
+.today-fill{height:6px;background:var(--hero-fill);transition:width var(--motion);}
 .block-list{list-style:none;margin:-32px 0 0;padding:0;background:var(--panel);border-radius:var(--radius);box-shadow:var(--card-shadow);position:relative;max-width:720px;}
 .block{border-top:1px solid var(--border);}
 .block:first-child{border-top:none;}
@@ -353,8 +361,11 @@ input[type=checkbox]{accent-color:var(--stake);}
 .cta svg{width:18px;height:18px;}
 .btn:disabled{cursor:default;opacity:1;color:var(--text-dim);}
 .btn:disabled svg{color:var(--clay-ink);}
-.night .btn:disabled svg{color:var(--clay);}
-.night .answer-btn.wrong,.night .rxn-pill.miss{background:var(--chalk);color:var(--asphalt);border-color:var(--chalk);}
+.night .btn:disabled svg{color:var(--chalk);}
+.topbar,.sidebar{--panel:var(--asphalt);--panel2:var(--dugout);--text:var(--chalk);--text-dim:var(--galvanized);--border:var(--dugout-line);--rule:var(--chalk);--accent-text:var(--clay);--focus:var(--clay);color:var(--text);}
+.night .topbar,.night .sidebar{--panel:var(--dugout);--panel2:var(--asphalt);}
+.night .answer-btn.correct,.night .rxn-pill.hit{background:var(--clay);color:var(--asphalt);border-color:var(--clay);}
+.night .answer-btn.wrong,.night .rxn-pill.miss{background:transparent;color:var(--chalk);border:1px solid var(--galvanized);text-decoration:line-through;}
 .theme-btn svg{width:18px;height:18px;}
 
 /* Train */
@@ -408,7 +419,7 @@ input[type=checkbox]{accent-color:var(--stake);}
 .set-target{font-size:16px;font-weight:600;}
 .set-line.logged .set-target{color:var(--text-dim);}
 .set-line input{width:100%;min-height:var(--tap);background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-ctl);padding:8px;color:var(--text);font-family:var(--font-mono);font-size:15px;text-align:center;font-variant-numeric:tabular-nums;}
-.set-line input:focus{border-color:var(--stake);}
+.set-line input:focus{border-color:var(--focus);}
 .set-check{width:var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--ring);background:transparent;color:var(--on-confirm);display:flex;align-items:center;justify-content:center;padding:0;transition:background-color var(--motion),border-color var(--motion);}
 .set-check:hover{border-color:var(--accent);}
 .set-check.done{background:var(--confirm);border-color:var(--confirm);}
@@ -437,7 +448,7 @@ input[type=checkbox]{accent-color:var(--stake);}
     flex:1;flex-direction:column;justify-content:center;gap:3px;
     padding:8px 2px 7px;margin-bottom:0;border-radius:0;text-align:center;border-top:2px solid transparent;
   }
-  .sidebar .nav-item.active{background:transparent;border-top-color:var(--accent);}
+  .sidebar .nav-item.active{background:transparent;border-top-color:var(--clay);}
   .sidebar .nav-item svg{width:20px;height:20px;}
   .nav-label-full{display:none;}
   .nav-label-short{display:block;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;line-height:1.1;}
@@ -654,7 +665,7 @@ const ICONS = {
   more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
   train:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
 };
-const APP_VERSION = "v49";
+const APP_VERSION = "v50";
 function icon(name){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>'; }
 
 /* ---------------------- Sample content (6 categories) ------------------ */
@@ -4119,7 +4130,7 @@ function renderDailyPlan(){
                     : key === "drills" ? dpDrillRows(picks)
                     : key === "cooldown" ? dpVideoRows(cooldownCats) : "";
 
-  let html = `<section class="today-hero night">
+  let html = `<section class="today-hero">
     <div class="eyebrow">${dateStr}</div>
     <h1>${t.logged ? "Work's in." : "Today's Session"}</h1>
     <div class="hero-meta">${t.logged ? "That's the job. See you tomorrow." : ctxLine}</div>
