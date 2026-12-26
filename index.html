@@ -4,9 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Top Training</title>
-<!-- build v51 -->
+<!-- build v52 -->
 <meta name="theme-color" content="#1F5AA6">
-<script>try{if(localStorage.getItem("bt_theme")==="night")document.documentElement.classList.add("night");}catch(e){}</script>
+<script>
+/* v52: moving house. The old Vercel address sends saved progress here in the
+   link (#move=...). Runs before the app reads anything, then clears the link. */
+var BT_NEW_HOME="https://blue-top-training.pages.dev";
+(function(){try{
+  var h=location.hash;
+  if(h.indexOf("#move=")!==0) return;
+  var b=h.slice(6).replace(/-/g,"+").replace(/_/g,"/");
+  while(b.length%4) b+="=";
+  var bin=atob(b), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  var data=JSON.parse(new TextDecoder().decode(bytes)), n=0;
+  for(var k in data){ if(/^(hp_|bt_)/.test(k)){ localStorage.setItem(k,data[k]); n++; } }
+  history.replaceState(null,"",location.pathname+location.search);
+  try{sessionStorage.setItem("bt_moved",String(n));}catch(e){}
+}catch(e){ history.replaceState(null,"",location.pathname+location.search); try{sessionStorage.setItem("bt_moved","fail");}catch(_){} }})();
+try{if(localStorage.getItem("bt_theme")==="night")document.documentElement.classList.add("night");}catch(e){}
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20role%3D%22img%22%20aria-label%3D%22Blue%20Top%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314181D%22/%3E%3Crect%20x%3D%225%22%20y%3D%2221%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23C4844A%22/%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%23E7E2D6%22/%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%225%22%20fill%3D%22%231F5AA6%22/%3E%3Crect%20x%3D%2221.25%22%20y%3D%224.5%22%20width%3D%221.5%22%20height%3D%2212%22%20fill%3D%22%23F6F3EC%22/%3E%3Crect%20x%3D%2220.6%22%20y%3D%224.5%22%20width%3D%222.8%22%20height%3D%222.4%22%20fill%3D%22%231F5AA6%22/%3E%3Cpath%20d%3D%22M5.5%206.2%20H21.9%22%20fill%3D%22none%22%20stroke%3D%22%23F6F3EC%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22square%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -667,7 +684,7 @@ const ICONS = {
   more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
   train:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
 };
-const APP_VERSION = "v51";
+const APP_VERSION = "v52";
 function icon(name){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>'; }
 
 /* ---------------------- Sample content (6 categories) ------------------ */
@@ -4511,6 +4528,34 @@ window.addEventListener("hashchange", () => {
 if(session && USERS[session.username]){
   enterApp();
 }
+
+/* v52: banner on the old address + "moved" note on the new one. */
+function btMoveProgress(){
+  var data={};
+  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^(hp_|bt_)/.test(k)) data[k]=localStorage.getItem(k); }
+  var bytes=new TextEncoder().encode(JSON.stringify(data)), bin="";
+  for(var j=0;j<bytes.length;j++) bin+=String.fromCharCode(bytes[j]);
+  var b=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  location.href=BT_NEW_HOME+"/#move="+b;
+}
+(function(){
+  function note(html){
+    var d=document.createElement("div");
+    d.setAttribute("role","status");
+    d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;padding:14px 16px;border-radius:14px;background:var(--accent);color:var(--on-accent,#fff);font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.25);text-align:center;";
+    d.innerHTML=html; document.body.appendChild(d); return d;
+  }
+  if(/\.vercel\.app$/.test(location.hostname)){
+    var d=note('Blue Top Training is moving to a new address.<br><button type="button" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:0;font:inherit;font-weight:700;background:var(--on-accent,#fff);color:var(--accent);cursor:pointer;">Bring my progress with me</button>');
+    d.querySelector("button").onclick=btMoveProgress;
+    return;
+  }
+  var m=null; try{ m=sessionStorage.getItem("bt_moved"); sessionStorage.removeItem("bt_moved"); }catch(e){}
+  if(m){
+    var t=note(m==="fail" ? "That move link didn't work. Go back to the old address and tap the button again." : "Your progress made it to the new address. Add this page to your home screen.");
+    setTimeout(function(){ t.remove(); }, 7000);
+  }
+})();
 </script>
 </body>
 </html>
